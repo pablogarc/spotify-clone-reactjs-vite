@@ -13,26 +13,26 @@ const PlayListItemCard = ({ playlist }: SideMenuCardProps) => {
   return (
     <>
       <article className="group relative">
-        <div className="absolute right-4 bottom-10 translate-y-4 transition-all duration-500 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 z-10">
+        <div className="playlist-card-play absolute bottom-4 right-4 z-10 translate-y-2 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
           <CardPlayButton id={id} />
         </div>
 
         <Link
           to={`/playlist/${id}`}
-          className="playlist-item transition-all duration-300 flex relative p-2 overflow-hidden gap-2 pb-6 rounded-md hover:bg-zinc-800 shadow-lg hover:shadow-xl bg-zinc-500/30 w-44 flex-col"
+          className="playlist-item flex min-w-0 flex-col gap-2 overflow-hidden rounded-xl border border-white/5 bg-zinc-800/60 p-3 pb-4 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-white/10 hover:bg-zinc-800 hover:shadow-xl"
         >
-          <picture className="aspect-square w-full h-auto flex-none">
+          <picture className="aspect-square w-full flex-none overflow-hidden rounded-lg">
             <img
               src={cover}
               alt={`Cover of ${title} by ${artistsString}`}
-              className="object-cover w-full h-full rounded-md"
+              className="h-full w-full rounded-lg object-cover"
             />
           </picture>
 
-          <div className="flex flex-auto flex-col px-2">
-            <h4 className="text-white text-sm">{title}</h4>
+          <div className="flex min-w-0 flex-auto flex-col px-1">
+            <h4 className="truncate text-sm font-bold text-white">{title}</h4>
 
-            <span className="text-xs text-gray-400">{artistsString}</span>
+            <span className="mt-1 truncate text-xs text-gray-400">{artistsString}</span>
           </div>
         </Link>
       </article>

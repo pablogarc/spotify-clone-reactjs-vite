@@ -1,7 +1,7 @@
 import { FiSearch } from "react-icons/fi";
 import { GrHomeRounded } from "react-icons/gr";
 import { VscLibrary } from "react-icons/vsc";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 interface SideMenuProps {
   href?: string;
@@ -18,14 +18,18 @@ const SideMenuItem = ({ href, text }: SideMenuProps) => {
   return (
     <>
       <li>
-        <Link
+        <NavLink
           to={`${href}`}
-          className="flex gap-4 text-zinc-400 hover:text-zinc-100 items-center py-3 px-5 font-medium transition duration-300"
+          end={href === "/"}
+          className={({ isActive }) =>
+            `flex items-center gap-4 rounded-lg px-5 py-3 font-medium transition duration-300 ${
+              isActive ? "bg-white/10 text-white" : "text-zinc-400 hover:bg-white/5 hover:text-zinc-100"
+            }`
+          }
         >
           {linksMap[text]}
           {text === "Library" ? "Your " + text : text}
-          <slot />
-        </Link>
+        </NavLink>
       </li>
     </>
   );
