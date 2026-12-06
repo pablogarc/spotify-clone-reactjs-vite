@@ -18,26 +18,26 @@ const PlaylistItem = () => {
       >
         {/* Page Header */}
 
-        <header className="flex flex-row gap-8 px-6 mt-12">
-          <picture className="aspect-square w-52 h-52 flex-none">
+        <header className="mt-6 flex flex-col gap-5 px-4 sm:mt-12 sm:flex-row sm:gap-8 sm:px-6">
+          <picture className="h-36 w-36 flex-none overflow-hidden rounded-lg shadow-xl sm:h-52 sm:w-52">
             <img
               src={playlist?.cover}
               alt={`Cover of ${playlist?.title}`}
-              className="object-cover w-full h-full shadow-lg"
+              className="h-full w-full object-cover"
             />
           </picture>
 
-          <div className="flex flex-col justify-between">
-            <h2 className="flex flex-1 items-end">Playlist</h2>
+          <div className="flex min-w-0 flex-col justify-between">
+            <h2 className="flex flex-1 items-end text-sm font-bold uppercase tracking-wider text-white/60">Playlist</h2>
             <div>
-              <h1 className="text-5xl font-bold block text-white">
+              <h1 className="block break-words text-3xl font-black text-white sm:text-5xl">
                 {playlist?.title}
                 <span></span>
               </h1>
             </div>
 
             <div className="flex-1 flex items-end">
-              <div className="text-sm text-gray-300 font-normal">
+              <div className="text-sm font-normal text-gray-300">
                 <div>
                   <span>{playlist?.artists.join(", ")}</span>
                 </div>
@@ -52,7 +52,7 @@ const PlaylistItem = () => {
           </div>
         </header>
 
-        <div className="pl-6 pt-6">
+        <div className="px-4 pt-5 sm:px-6 sm:pt-6">
           <CardPlayButton id={`${id}`} size="large" />
         </div>
 
@@ -60,7 +60,7 @@ const PlaylistItem = () => {
 
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/80 -z-[1]"></div>
 
-        <section className="p-6">
+        <section className="px-2 pb-8 sm:p-6">
           <MusicsTable songs={playlistSongs} />
         </section>
       </div>

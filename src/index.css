@@ -8,6 +8,32 @@ body {
   color: white;
 }
 
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgb(30 215 96 / 35%);
+  color: white;
+}
+
+:focus-visible {
+  outline: 2px solid #1ed760;
+  outline-offset: 3px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
 @font-face {
   font-family: "CircularStd";
   src: url("/fonts/CircularStd-Medium.woff2") format("woff2");

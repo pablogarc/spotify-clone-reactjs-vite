@@ -13,21 +13,21 @@ const SearchItemCard = ({ playlist }: SideMenuCardProps) => {
     <>
       <article className="group relative">
         <Link
-          to={`/search`}
-          className="playlist-item transition-all duration-300 flex relative p-2 overflow-hidden gap-2 pb-6 rounded-md hover:bg-zinc-800 shadow-lg hover:shadow-xl bg-zinc-500/30 w-44 flex-col"
+          to={`/playlist/${playlist.id}`}
+          className="playlist-item flex min-w-0 flex-col gap-2 overflow-hidden rounded-xl border border-white/5 bg-zinc-800/60 p-3 pb-4 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-white/10 hover:bg-zinc-800 hover:shadow-xl"
         >
-          <picture className="aspect-square w-full h-auto flex-none">
+          <picture className="aspect-square w-full flex-none overflow-hidden rounded-lg">
             <img
               src={cover}
               alt={`Cover of ${title} by ${artistsString}`}
-              className="object-cover w-full h-full rounded-md"
+              className="h-full w-full rounded-lg object-cover"
             />
           </picture>
 
-          <div className="flex flex-auto flex-col px-2">
-            <h4 className="text-white text-sm">{title}</h4>
+          <div className="flex min-w-0 flex-auto flex-col px-1">
+            <h4 className="truncate text-sm font-bold text-white">{title}</h4>
 
-            <span className="text-xs text-gray-400">{artistsString}</span>
+            <span className="mt-1 truncate text-xs text-gray-400">{artistsString}</span>
           </div>
         </Link>
       </article>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type RefObject } from "react";
 import { Slider } from "../Slider";
 
 interface CurrentSongProps {
@@ -8,24 +8,19 @@ interface CurrentSongProps {
 }
 
 interface SongControlProps {
-  audio: any;
+  audio: RefObject<HTMLAudioElement>;
 }
 
 export const CurrentSong = ({ image, title, artists }: CurrentSongProps) => {
   return (
-    <div
-      className={`
-          flex items-center gap-5 relative
-          overflow-hidden
-        `}
-    >
-      <picture className="w-16 h-16 bg-zinc-800 rounded-md shadow-lg overflow-hidden">
-        <img src={image} alt={title} />
+    <div className="relative flex min-w-0 items-center gap-3 overflow-hidden">
+      <picture className="h-16 w-16 flex-none overflow-hidden rounded-md bg-zinc-800 shadow-lg">
+        <img src={image} alt={title} className="h-full w-full object-cover" />
       </picture>
 
-      <div className="flex flex-col">
-        <h3 className="font-semibold text-sm block">{title}</h3>
-        <span className="text-xs opacity-80">{artists?.join(", ")}</span>
+      <div className="flex min-w-0 flex-col">
+        <h3 className="block truncate text-sm font-semibold">{title}</h3>
+        <span className="truncate text-xs opacity-80">{artists.join(", ")}</span>
       </div>
     </div>
   );
@@ -35,16 +30,19 @@ export const SongControl = ({ audio }: SongControlProps) => {
   const [currentTime, setCurrentTime] = useState(0);
 
   useEffect(() => {
-    audio.current.addEventListener("timeupdate", handleTimeUpdate);
+    const audioElement = audio.current;
+    if (!audioElement) return;
+
+    const handleTimeUpdate = () => {
+      setCurrentTime(audioElement.currentTime);
+    };
+
+    audioElement.addEventListener("timeupdate", handleTimeUpdate);
 
     return () => {
-      audio.current.removeEventListener("timeupdate", handleTimeUpdate);
+      audioElement.removeEventListener("timeupdate", handleTimeUpdate);
     };
-  }, []);
-
-  const handleTimeUpdate = () => {
-    setCurrentTime(audio.current.currentTime);
-  };
+  }, [audio]);
 
   const formatTime = (time: number) => {
     if (time == null) return `0:00`;
@@ -58,7 +56,7 @@ export const SongControl = ({ audio }: SongControlProps) => {
   const duration = audio?.current?.duration ?? 0;
 
   return (
-    <div className="flex gap-x-3 text-xs pt-2">
+    <div className="player-progress flex w-full gap-x-3 pt-2 text-xs">
       <span className="opacity-50 w-12 text-right">
         {formatTime(currentTime)}
       </span>
@@ -67,10 +65,12 @@ export const SongControl = ({ audio }: SongControlProps) => {
         value={[currentTime]}
         max={audio?.current?.duration ?? 0}
         min={0}
-        className="w-[400px]"
+        className="player-progress-slider"
         onValueChange={(value) => {
           const [newCurrentTime] = value;
-          audio.current.currentTime = newCurrentTime;
+          if (audio.current) {
+            audio.current.currentTime = newCurrentTime;
+          }
         }}
       />
 
